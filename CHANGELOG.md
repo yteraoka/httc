@@ -1,5 +1,15 @@
 # Changelog
 
+## [v1.0.4](https://github.com/yteraoka/httc/compare/v1.0.3...v1.0.4) - 2026-12-16
+
+- Update Songmu/tagpr action to v1.21.4 by @renovate[bot] in https://github.com/yteraoka/httc/pull/132
+- Update Songmu/tagpr action to v1.22.0 by @renovate[bot] in https://github.com/yteraoka/httc/pull/134
+- Update dependency go to v1.27.4 by @renovate[bot] in https://github.com/yteraoka/httc/pull/135
+- Update actions/setup-go action to v7.1.0 by @renovate[bot] in https://github.com/yteraoka/httc/pull/136
+- Update actions/create-github-app-token action to v3.4.0 by @renovate[bot] in https://github.com/yteraoka/httc/pull/137
+- Update dependency go to v1.27.5 by @renovate[bot] in https://github.com/yteraoka/httc/pull/138
+- Enable GitHub Actions workflow lockfile by @yteraoka in https://github.com/yteraoka/httc/pull/139
+
 ## [v1.0.3](https://github.com/yteraoka/httc/compare/v1.0.2...v1.0.3) - 2026-10-25
 
 - Update goreleaser/goreleaser-action action to v7.2.1 by @renovate[bot] in https://github.com/yteraoka/httc/pull/98
