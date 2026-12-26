@@ -1,5 +1,10 @@
 # Changelog
 
+## [v1.0.5](https://github.com/yteraoka/httc/compare/v1.0.4...v1.0.5) - 2026-12-26
+
+- Update Songmu/tagpr action to v1.22.1 by @renovate[bot] in https://github.com/yteraoka/httc/pull/140
+- Update actions/create-github-app-token action to v3.5.0 by @renovate[bot] in https://github.com/yteraoka/httc/pull/141
+
 ## [v1.0.4](https://github.com/yteraoka/httc/compare/v1.0.3...v1.0.4) - 2026-12-16
 
 - Update Songmu/tagpr action to v1.21.4 by @renovate[bot] in https://github.com/yteraoka/httc/pull/132
