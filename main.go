@@ -137,6 +137,19 @@ type Options struct {
 	} `positional-args:"yes"`
 }
 
+func (o Options) sleepRange() (int, int, error) {
+	minText, maxText, _ := strings.Cut(o.SleepRangeMs, ":")
+	sleepMin, minErr := strconv.Atoi(minText)
+	sleepMax, maxErr := strconv.Atoi(maxText)
+	if minErr != nil || maxErr != nil || sleepMin < 0 || sleepMax < sleepMin {
+		return 0, 0, fmt.Errorf("invalid --sleep-range-ms %q: expected min:max with 0 <= min <= max", o.SleepRangeMs)
+	}
+	if o.SleepMaxMs > 0 {
+		return 0, o.SleepMaxMs, nil
+	}
+	return sleepMin, sleepMax, nil
+}
+
 func init() {
 	rand.Seed(time.Now().UnixNano())
 }
@@ -168,23 +181,9 @@ func main() {
 		opts.MaxIdleConns = opts.MaxIdleConnsPerHost
 	}
 
-	sleepMin := 0
-	sleepMax := 0
-
-	if strings.Contains(opts.SleepRangeMs, ":") {
-		s := strings.Split(opts.SleepRangeMs, ":")
-		sleepMin, err = strconv.Atoi(s[0])
-		if err != nil {
-			log.Fatalf("Invalid sleep range: %v", opts.SleepRangeMs)
-		}
-		sleepMax, err = strconv.Atoi(s[1])
-		if err != nil {
-			log.Fatalf("Invalid sleep range: %v", opts.SleepRangeMs)
-		}
-	}
-	if opts.SleepMaxMs > 0 {
-		sleepMin = 0
-		sleepMax = opts.SleepMaxMs
+	sleepMin, sleepMax, err := opts.sleepRange()
+	if err != nil {
+		log.Fatal(err)
 	}
 
 	reqUrl, err := url.ParseRequestURI(opts.Args.Url)
